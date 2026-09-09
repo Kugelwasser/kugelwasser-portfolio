@@ -2,6 +2,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
 
+    // Keep the blur as a backdrop behind the drawer instead of blurring the whole menu.
+    const menuStyle = document.createElement('style');
+    menuStyle.textContent = `
+        @media (max-width: 680px) {
+            body.menu-open::before {
+                content: none !important;
+            }
+            .site-header nav::after {
+                content: '';
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 1100;
+                background: rgba(0, 0, 0, .48);
+                -webkit-backdrop-filter: blur(5px);
+                backdrop-filter: blur(5px);
+                pointer-events: auto;
+            }
+            body.menu-open .site-header nav::after {
+                display: block;
+            }
+        }
+    `;
+    document.head.appendChild(menuStyle);
+
     function closeMenu() {
         navLinks?.classList.remove('active');
         document.body.classList.remove('menu-open');
